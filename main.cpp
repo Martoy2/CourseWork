@@ -10,7 +10,7 @@
 // публичный ключ
 static const std::string kPublicKey = "b37b186e564195b5beffd6b672a01ae4c494ca23d7229597c6871b3f1b74a5f6";
 
-static const std::string kUpdateUrl = "";
+static const std::string kUpdateUrl = "https://github.com/Martoy2/CourseWork/releases/download/signatures/signatures.db";
 
 static std::filesystem::path DataFolder() {
 #ifdef _WIN32
