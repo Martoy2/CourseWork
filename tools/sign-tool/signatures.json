@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "hashes": [
+    {
+      "name": "Test.EICAR",
+      "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "risk": 2
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Test.EICAR.Variant",
+      "pattern": "58 35 4F 21 50 25 40 41 50 5B 34 5C 50 5A 58 35",
+      "risk": 2,
+      "description": "Изменённый тестовый файл EICAR"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: signatures
+
+# база подписывается дома, здесь она только попадает в релиз, откуда её качает программа
+on:
+  push:
+    branches: [main]
+    paths: ["signatures/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: signatures
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s signatures/signatures.db
+          test "$(wc -c < signatures/signatures.db.sig)" -eq 64
+
+          gh release view signatures > /dev/null 2>&1 || gh release create signatures --latest=false --title "База сигнатур" --notes "Программа скачивает эту базу сама."
+          gh release upload signatures signatures/signatures.db signatures/signatures.db.sig --clobber

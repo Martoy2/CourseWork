@@ -1,0 +1,12 @@
+{
+  "name": "dlyb",
+  "version": "0.1.0",
+  "dependencies": [
+    {
+      "name": "curl",
+      "default-features": false,
+      "features": ["schannel"]
+    },
+    "sqlite3"
+  ]
+}

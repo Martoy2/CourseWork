@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# байты этих файлов менять нельзя, иначе подпись не сойдётся
+*.db binary
+*.sig binary
+*.png binary
+*.icns binary
+*.ico binary
