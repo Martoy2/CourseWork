@@ -58,7 +58,11 @@ add_subdirectory(libs/engine)
 add_subdirectory(libs/database)
 add_subdirectory(libs/core)
 add_subdirectory(libs/app)
-add_subdirectory(tools/sign-tool)
+
+# базу подписывает только автор, поэтому утилита нужна только на macOS
+if(APPLE)
+    add_subdirectory(tools/sign-tool)
+endif()
 
 add_executable(CourseWork main.cpp)
 target_link_libraries(CourseWork PRIVATE app)
