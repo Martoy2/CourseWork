@@ -36,6 +36,7 @@ unset(BUILD_SHARED_LIBS)
 
 FetchContent_Declare(json
         URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+        INACTIVITY_TIMEOUT 30
         SYSTEM
 )
 FetchContent_MakeAvailable(json)
