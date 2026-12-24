@@ -30,9 +30,7 @@ FetchContent_Declare(sodium
         SYSTEM
 )
 set(SODIUM_DISABLE_TESTS ON)
-set(BUILD_SHARED_LIBS ON)
 FetchContent_MakeAvailable(sodium)
-unset(BUILD_SHARED_LIBS)
 
 FetchContent_Declare(json
         URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
@@ -73,7 +71,6 @@ set_target_properties(CourseWork PROPERTIES OUTPUT_NAME DLYB)
 if(APPLE)
     # с DLYB.app в Dock видно имя и иконку
     set(ICON ${CMAKE_SOURCE_DIR}/ui/icon.icns)
-    set(LIBRARY_FOLDER DLYB.app/Contents/Frameworks)
 
     set_target_properties(CourseWork PROPERTIES
             MACOSX_BUNDLE TRUE
@@ -81,7 +78,6 @@ if(APPLE)
             MACOSX_BUNDLE_GUI_IDENTIFIER com.dlyb.app
             MACOSX_BUNDLE_SHORT_VERSION_STRING 0.1.0
             MACOSX_BUNDLE_BUNDLE_VERSION 0.1.0
-            INSTALL_RPATH "@executable_path/../Frameworks"
     )
 
     if(EXISTS ${ICON})
@@ -91,7 +87,6 @@ if(APPLE)
     endif()
 elseif(WIN32)
     set(ICON ${CMAKE_SOURCE_DIR}/ui/icon.ico)
-    set(LIBRARY_FOLDER .)
 
     target_sources(CourseWork PRIVATE platform/windows/app.manifest)
 
@@ -103,19 +98,10 @@ elseif(WIN32)
         file(WRITE ${CMAKE_BINARY_DIR}/icon.rc "1 ICON \"${ICON}\"\n")
         target_sources(CourseWork PRIVATE ${CMAKE_BINARY_DIR}/icon.rc)
     endif()
-
-    # чтобы программа запускалась прямо из папки сборки
-    add_custom_command(TARGET CourseWork POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:sodium> $<TARGET_FILE_DIR:CourseWork>
-    )
-else()
-    set(LIBRARY_FOLDER .)
-    set_target_properties(CourseWork PROPERTIES INSTALL_RPATH "$ORIGIN")
 endif()
 
 # готовый архив: cpack --config build/CPackConfig.cmake
 install(TARGETS CourseWork COMPONENT app BUNDLE DESTINATION . RUNTIME DESTINATION .)
-install(FILES $<TARGET_FILE:sodium> COMPONENT app DESTINATION ${LIBRARY_FOLDER})
 
 if(APPLE)
     # без подписи macOS не запустит программу на Apple Silicon
